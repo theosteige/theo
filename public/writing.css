@@ -1,0 +1,10 @@
+.writing-main {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.writing-bio {
+  max-width: 56ch;
+  margin-bottom: 32px;
+  text-wrap: pretty;
+}
