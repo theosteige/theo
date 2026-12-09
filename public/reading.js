@@ -1,12 +1,12 @@
 const grid = document.querySelector(".book-grid");
-const statusOrder = { "in-progress": 0, finished: 1, unfinished: 2 };
+const statusOrder = { "in-progress": 0, paused: 1, finished: 2, unfinished: 3 };
 const books = [...grid.querySelectorAll(".book")];
 
 books.sort((a, b) => {
   // Preserve the curated completion order within each status group.
   return (
-    (statusOrder[a.dataset.status] ?? 3) -
-    (statusOrder[b.dataset.status] ?? 3)
+    (statusOrder[a.dataset.status] ?? 4) -
+    (statusOrder[b.dataset.status] ?? 4)
   );
 });
 grid.append(...books);

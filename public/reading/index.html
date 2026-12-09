@@ -74,42 +74,14 @@
           />
           <figcaption>
             <!-- Replace this placeholder with your bookshelf introduction. -->
-            <p>Currently reading Whole Earth: The Many Lives of Stewart Brand by John Markoff, The Art of Doing Science and Engineering by Richard W. Hamming, and On the Road by Jack Kerouac. Last updated 12/09</p>
+            <p>Currently reading The Art of Doing Science and Engineering by Richard W. Hamming and On the Road by Jack Kerouac. Last updated 12/09</p>
           </figcaption>
         </figure>
       </div>
-      <!-- Current reads first, then finished books newest first, then unfinished.
+      <!-- Current reads first, then paused, then finished books newest first, then unfinished.
            When finishing a book, move it to the start of the finished group.
            Completion history before Chip War is unknown; preserve that existing order. -->
       <ul class="book-grid" aria-label="Books, in progress first">
-        <li class="book" data-status="in-progress">
-          <button
-            class="book-card"
-            type="button"
-            aria-label="Whole Earth: The Many Lives of Stewart Brand by John Markoff. In progress."
-            aria-expanded="false"
-            aria-controls="whole-earth-details"
-            aria-describedby="whole-earth-thoughts"
-          >
-            <img
-              class="book-cover"
-              src="/images/reading/whole-earth.webp"
-              alt=""
-              width="296"
-              height="450"
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="book-overlay" id="whole-earth-details">
-              <span class="book-title">Whole Earth: The Many Lives of Stewart Brand</span>
-              <span class="book-author">John Markoff</span>
-              <span class="book-overlay-status">In progress</span>
-              <!-- Replace this book's placeholder with your quick thoughts. -->
-              <span class="book-thoughts" id="whole-earth-thoughts">Your favorite entrepreneur's favorite entrepreneur: Stewart Brand. I don't fully understand him yet, but he's pretty damn fascinating so far.</span>
-            </span>
-          </button>
-          <p class="book-status">In progress</p>
-        </li>
         <li class="book" data-status="in-progress">
           <button
             class="book-card"
@@ -165,6 +137,34 @@
             </span>
           </button>
           <p class="book-status">In progress</p>
+        </li>
+        <li class="book" data-status="paused">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Whole Earth: The Many Lives of Stewart Brand by John Markoff. Paused."
+            aria-expanded="false"
+            aria-controls="whole-earth-details"
+            aria-describedby="whole-earth-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/whole-earth.webp"
+              alt=""
+              width="296"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="whole-earth-details">
+              <span class="book-title">Whole Earth: The Many Lives of Stewart Brand</span>
+              <span class="book-author">John Markoff</span>
+              <span class="book-overlay-status">Paused</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="whole-earth-thoughts">Your favorite entrepreneur's favorite entrepreneur: Stewart Brand. I don't fully understand him yet, but he's pretty damn fascinating so far.</span>
+            </span>
+          </button>
+          <p class="book-status">Paused</p>
         </li>
         <li class="book" data-status="finished">
           <button
@@ -1093,6 +1093,6 @@
       </ul>
     </main>
     <script src="/site.js"></script>
-    <script src="/reading.js?v=20260927-completion-order" type="module"></script>
+    <script src="/reading.js?v=20261209" type="module"></script>
   </body>
 </html>
