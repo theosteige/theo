@@ -8,26 +8,27 @@
 </head>
 <body>
   <header>
-    <nav><a href="../lessons/0001-trace-a-mental-math-game.html">Lesson 1</a><a href="../RESOURCES.md">Sources</a></nav>
-    <p class="eyebrow">Living reference · August 2026</p>
+    <nav><a href="../README.md">README</a><a href="../lessons/0001-trace-a-mental-math-game.html">Lesson 1</a></nav>
+    <p class="eyebrow">Living reference · Updated December 2026</p>
     <h1>Theo's website, end to end</h1>
     <p class="dek">A field guide to what runs where, which files matter, how mental-math records move, and how to deploy without mixing up the two production systems.</p>
   </header>
 
   <section class="callout">
-    <strong>The whole architecture:</strong> GitHub Pages serves the files in <code>public/</code>. Browser JavaScript calls a Cloudflare Worker for mental-math records. The Worker reads and writes Cloudflare D1. There is no framework, application server, package manifest, or static-site build.
+    <strong>The whole architecture:</strong> GitHub Pages serves the files in <code>public/</code>. Browser JavaScript calls two Cloudflare Workers: one backed by Cloudflare D1 for game journals (mental math, card memory, typing) and one for Spotify now-playing status. There is no framework, application server, package manifest, or static-site build.
   </section>
 
-  <h2>Two deployables, one database</h2>
+  <h2>Three deployables, one database</h2>
   <div class="flow" aria-label="System architecture">
-    <span>Visitor's browser</span><b>← files →</b><span>GitHub Pages<br><code>theosteiger.com</code></span><b>·</b><span>Browser JS</span><b>← JSON →</b><span>Cloudflare Worker<br>← SQL → D1</span>
+    <span>Visitor's browser</span><b>← files →</b><span>GitHub Pages<br><code>theosteiger.com</code></span><b>·</b><span>Browser JS</span><b>← JSON →</b><span>Cloudflare Workers<br>← SQL → D1</span>
   </div>
   <table>
     <thead><tr><th>Part</th><th>Owns</th><th>Source of truth</th><th>Deployment</th></tr></thead>
     <tbody>
-      <tr><td>Static site</td><td>Pages, styling, media, browser behavior</td><td><code>public/</code></td><td>Push <code>main</code>; GitHub Actions uploads <code>public/</code></td></tr>
-      <tr><td>API Worker</td><td>Routing, validation, authorization, JSON, SQL</td><td><code>workers/scores.js</code> and <code>wrangler.jsonc</code></td><td><code>npx wrangler deploy</code></td></tr>
-      <tr><td>D1 database</td><td>Scores, settings, answer timings, practice time</td><td><code>migrations/*.sql</code> describes schema history</td><td><code>npx wrangler d1 migrations apply mental-math --remote</code></td></tr>
+      <tr><td>Static site</td><td>Pages, styling, media, browser behavior</td><td><code>public/</code> (drafts stay in <code>drafts/</code>)</td><td>Push <code>main</code>; GitHub Actions tests and uploads <code>public/</code></td></tr>
+      <tr><td>Scores Worker</td><td>Routing, validation, authorization, JSON, SQL</td><td><code>workers/scores.js</code> and <code>wrangler.jsonc</code></td><td><code>npx wrangler deploy --config wrangler.jsonc</code></td></tr>
+      <tr><td>Spotify Worker</td><td>Sanitized now-playing playback with caching &amp; CORS</td><td><code>workers/spotify.js</code> and <code>wrangler.spotify.jsonc</code></td><td><code>npx wrangler deploy --config wrangler.spotify.jsonc</code></td></tr>
+      <tr><td>D1 database</td><td>Scores, settings, answer timings, practice time, card memory, typing</td><td><code>migrations/*.sql</code> describes schema history</td><td><code>npx wrangler d1 migrations apply mental-math --remote</code></td></tr>
     </tbody>
   </table>
 
@@ -37,14 +38,17 @@
     <tbody>
       <tr><td><code>public/index.html</code></td><td>The Table of Contents and top-level navigation.</td></tr>
       <tr><td><code>public/&lt;route&gt;/index.html</code></td><td>A URL such as <code>/piano/</code>, <code>/reading/</code>, or <code>/side-quests/</code>. The directory is the route.</td></tr>
-      <tr><td><code>public/style.css</code></td><td>The shared page, header, typography, list, prose, and media-grid rules.</td></tr>
-      <tr><td><code>public/site.js</code></td><td>Exactly one shared behavior: clicking “Email” reveals <code>me@theosteiger.com</code>.</td></tr>
+      <tr><td><code>public/style.css</code></td><td>Shared `:root` design tokens, page layout, header, typography, list, prose, and media-grid rules.</td></tr>
+      <tr><td><code>public/site.js</code></td><td>Reveals <code>me@theosteiger.com</code> when “Email” is clicked and imports <code>/now-playing.js</code> for the header Spotify indicator.</td></tr>
       <tr><td><code>public/design.*</code></td><td>The extensible media mosaic and modal viewer.</td></tr>
-      <tr><td><code>public/mental-math.*</code></td><td>The game, progress graph, activity calendar, history UI, and API calls.</td></tr>
-      <tr><td><code>workers/scores.js</code></td><td>The complete production API.</td></tr>
+      <tr><td><code>public/mental-math.*</code></td><td>The mental-math game, progress graph, activity calendar, history UI, and API calls.</td></tr>
+      <tr><td><code>public/typing*</code></td><td>The typing test logic, view renderer, controls, results, and journal history.</td></tr>
+      <tr><td><code>drafts/</code></td><td>Unpublished pages kept out of the GitHub Pages artifact.</td></tr>
+      <tr><td><code>workers/scores.js</code></td><td>The game journals API (<code>/scores</code>, <code>/practice-time</code>, <code>/card-memory</code>, <code>/typing</code>).</td></tr>
+      <tr><td><code>workers/spotify.js</code></td><td>The Spotify now-playing API.</td></tr>
       <tr><td><code>migrations/</code></td><td>Ordered, additive database changes.</td></tr>
-      <tr><td><code>.github/workflows/deploy.yml</code></td><td>The GitHub Pages release recipe.</td></tr>
-      <tr><td><code>wrangler.jsonc</code></td><td>The Worker name, source file, allowed browser origins, and D1 binding.</td></tr>
+      <tr><td><code>.github/workflows/deploy.yml</code></td><td>The GitHub Pages test + release workflow.</td></tr>
+      <tr><td><code>wrangler.jsonc</code> &amp; <code>wrangler.spotify.jsonc</code></td><td>Worker names, entry points, allowed origins, custom domains, and D1 binding.</td></tr>
       <tr><td><code>public/CNAME</code></td><td>The custom domain: <code>theosteiger.com</code>.</td></tr>
     </tbody>
   </table>
@@ -94,6 +98,8 @@
       <tr><td><code>POST</code></td><td><code>/practice-time</code></td><td>Yes</td><td>Atomically increments the total and inserts a dated practice session.</td></tr>
       <tr><td><code>GET</code></td><td><code>/card-memory</code></td><td>No</td><td>Returns the single saved best card-memory score.</td></tr>
       <tr><td><code>POST</code></td><td><code>/card-memory</code></td><td>Yes</td><td>Atomically replaces the best score only when the submitted score is higher.</td></tr>
+      <tr><td><code>GET</code></td><td><code>/typing</code></td><td>No</td><td>Returns public typing-test journal history.</td></tr>
+      <tr><td><code>POST</code></td><td><code>/typing</code></td><td>Yes</td><td>Validates and idempotently stores a completed typing test result.</td></tr>
     </tbody>
   </table>
   <p>The journal key is sent as an HTTPS <code>Authorization: Bearer …</code> header. Its expected value is the encrypted Cloudflare secret <code>WRITE_KEY</code>, never a repository file. The browser does not put the entered key in cookies or local storage: it remains in the password field for the current page lifetime and disappears on reload or navigation.</p>
@@ -126,7 +132,7 @@ ORDER BY average_seconds DESC;</code></pre>
     <li><strong>Preview and validate.</strong><p>Serve <code>public/</code>, exercise the changed page, run JavaScript syntax checks, and inspect <code>git diff --check</code>.</p></li>
     <li><strong>Apply schema first, if any.</strong><p>Run <code>npx wrangler d1 migrations apply mental-math --remote</code>, then list migrations and perform a read-only schema check.</p></li>
     <li><strong>Deploy the Worker second, if changed.</strong><p>Run <code>npx wrangler deploy</code>, then call only the public GET routes to verify response shape. Never create a production test score.</p></li>
-    <li><strong>Push the static release last.</strong><p>Commit and push <code>main</code>. The Deploy workflow verifies all three public API routes, substitutes the API URL, uploads <code>public/</code>, and publishes the artifact to GitHub Pages.</p></li>
+    <li><strong>Push the static release last.</strong><p>Commit and push <code>main</code>. The Deploy workflow runs the automated test suite, verifies all four public API routes, substitutes API URLs, uploads <code>public/</code>, and publishes the artifact to GitHub Pages.</p></li>
     <li><strong>Verify the actual public URLs.</strong><p>Check the exact commit's workflow, cache-bust the page and assets, confirm removed text is absent, and confirm the Worker still returns preserved data.</p></li>
   </ol>
 

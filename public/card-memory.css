@@ -29,7 +29,7 @@
   border: 1px solid #bbb;
   border-radius: 999px;
   background: rgb(255 255 255 / 92%);
-  color: #0645ad;
+  color: var(--color-link);
   font-size: 0.8rem;
   line-height: 1.2;
   letter-spacing: 2px;

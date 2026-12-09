@@ -39,15 +39,15 @@
 .duration-options span {
   display: block;
   padding: 8px 12px;
-  color: #666;
+  color: var(--color-muted);
 }
 .duration-options input:checked + span {
-  color: #0645ad;
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 .duration-options input:focus-visible + span {
-  outline: 2px solid #0645ad;
+  outline: 2px solid var(--color-link);
   outline-offset: 1px;
 }
 .toggle-option {
@@ -58,18 +58,18 @@
   cursor: pointer;
 }
 .typing-page input {
-  accent-color: #0645ad;
+  accent-color: var(--color-link);
 }
 .typing-page fieldset:disabled {
   opacity: 0.55;
 }
 .typing-status {
   margin-bottom: 16px;
-  color: #666;
+  color: var(--color-muted);
   font-variant-numeric: tabular-nums;
 }
 .typing-status > :first-child {
-  color: #0645ad;
+  color: var(--color-link);
   min-width: 4ch;
 }
 .typing-surface {
@@ -77,7 +77,7 @@
   margin-bottom: 16px;
 }
 .typing-surface:focus-within {
-  outline: 2px solid #0645ad;
+  outline: 2px solid var(--color-link);
   outline-offset: 8px;
 }
 #words {
@@ -85,11 +85,7 @@
   position: relative;
   height: calc(var(--typing-line-height) * 3);
   overflow: hidden;
-  font:
-    1.5rem/var(--typing-line-height) ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
+  font: 1.5rem/var(--typing-line-height) var(--font-mono);
   color: #757575;
 }
 #word-track,
@@ -114,7 +110,7 @@
 }
 .typing-word.missed {
   text-decoration: underline;
-  text-decoration-color: #a32121;
+  text-decoration-color: var(--color-danger);
   text-underline-offset: 5px;
 }
 .typing-letter {
@@ -124,14 +120,14 @@
   line-height: var(--typing-line-height);
 }
 .typing-letter.correct {
-  color: #1d1d1d;
+  color: var(--color-text);
 }
 .typing-letter.incorrect {
-  color: #a32121;
+  color: var(--color-danger);
   text-decoration: underline;
 }
 .typing-letter.extra {
-  color: #7c1515;
+  color: var(--color-danger-dark);
 }
 #typing-caret {
   position: absolute;
@@ -139,7 +135,7 @@
   top: 0;
   height: 1.2em;
   width: 2px;
-  background: #0645ad;
+  background: var(--color-link);
   pointer-events: none;
 }
 .typing-page[data-focused="false"] #typing-caret {
@@ -180,7 +176,7 @@
 }
 .typing-page button {
   font: inherit;
-  color: #0645ad;
+  color: var(--color-link);
   background: none;
   border: 0;
   padding: 8px 0;
@@ -190,11 +186,11 @@
 }
 .typing-page button:focus-visible,
 .typing-page summary:focus-visible {
-  outline: 2px solid #0645ad;
+  outline: 2px solid var(--color-link);
   outline-offset: 4px;
 }
 .typing-journal {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color-border);
   padding-top: 20px;
 }
 .typing-journal summary {
@@ -210,7 +206,7 @@
   font-variant-numeric: tabular-nums;
 }
 .typing-results dt {
-  color: #666;
+  color: var(--color-muted);
   font-size: 0.875rem;
 }
 .typing-results dd {
@@ -263,7 +259,7 @@
   width: fit-content;
   cursor: pointer;
   min-height: 40px;
-  color: #666;
+  color: var(--color-muted);
 }
 .typing-preferences-grid {
   display: flex;
@@ -288,14 +284,14 @@
   margin: 8px 0;
 }
 #settings-error {
-  color: #a32121;
+  color: var(--color-danger);
 }
 #settings-error:empty {
   display: none;
 }
 #result-chart {
   margin: 24px 0;
-  color: #0645ad;
+  color: var(--color-link);
 }
 #result-chart svg {
   display: block;
@@ -310,9 +306,9 @@
   margin: 12px 0;
 }
 .review-error {
-  color: #a32121;
+  color: var(--color-danger);
   text-decoration: underline;
 }
 #review-words span:focus-visible {
-  outline: 2px solid #0645ad;
+  outline: 2px solid var(--color-link);
 }

@@ -36,7 +36,7 @@
 }
 
 .book-card:focus-visible {
-  outline: 3px solid #0645ad;
+  outline: 3px solid var(--color-link);
   outline-offset: 5px;
 }
 
@@ -104,7 +104,7 @@
 
 .book-status {
   margin: 12px 0 0;
-  color: #666;
+  color: var(--color-muted);
   font-size: 0.8125rem;
   line-height: 1.4;
   text-align: center;
@@ -127,7 +127,7 @@
 
 .physical-bookshelf figcaption {
   margin-top: 20px;
-  color: #666;
+  color: var(--color-muted);
   text-align: center;
 }
 

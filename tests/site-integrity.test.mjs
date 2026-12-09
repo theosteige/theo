@@ -143,3 +143,75 @@ test("initial-load and deployment media stay within performance budgets", async 
   );
   assert.ok(videoBytes.reduce((sum, size) => sum + size, 0) <= 70_000_000);
 });
+
+test("every published page loads shared style.css first with a consistent version", async () => {
+  const versions = new Set();
+  for (const relativePage of expectedPages) {
+    const html = await readFile(new URL(relativePage, publicDirectory), "utf8");
+    const stylesheets = [
+      ...html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g),
+    ].map((match) => match[1]);
+    assert.ok(
+      stylesheets.length > 0,
+      `${relativePage} does not declare any stylesheet`,
+    );
+    assert.match(
+      stylesheets[0],
+      /^\/style\.css(?:\?.*)?$/,
+      `${relativePage} must load /style.css before page-specific styles (found ${stylesheets[0]})`,
+    );
+    versions.add(stylesheets[0]);
+  }
+  assert.equal(
+    versions.size,
+    1,
+    `Expected one consistent /style.css href across published pages, found: ${[...versions].join(", ")}`,
+  );
+});
+
+test("every CSS custom property referenced in public styles is defined", async () => {
+  const cssFiles = await findFiles(publicDirectory, ".css");
+  const jsFiles = await findFiles(publicDirectory, ".js");
+
+  const defined = new Set();
+  const used = [];
+
+  for (const file of cssFiles) {
+    const css = await readFile(file, "utf8");
+    for (const match of css.matchAll(/(--[a-z0-9-]+)\s*:/gi)) {
+      defined.add(match[1]);
+    }
+    for (const match of css.matchAll(/var\(\s*(--[a-z0-9-]+)\s*[,)]/gi)) {
+      used.push({
+        file: path.relative(publicDirectory.pathname, file.pathname),
+        token: match[1],
+      });
+    }
+  }
+
+  for (const file of jsFiles) {
+    const js = await readFile(file, "utf8");
+    for (const match of js.matchAll(/["'](--[a-z0-9-]+)["']/gi)) {
+      defined.add(match[1]);
+    }
+  }
+
+  const missing = used.filter(({ token }) => !defined.has(token));
+  assert.deepEqual(
+    missing,
+    [],
+    `Undefined CSS custom properties: ${missing.map((m) => `${m.file}: ${m.token}`).join(", ")}`,
+  );
+});
+
+test("published pages contain no bracketed placeholder strings in markup", async () => {
+  for (const relativePage of expectedPages) {
+    const html = await readFile(new URL(relativePage, publicDirectory), "utf8");
+    const withoutComments = html.replace(/<!--[\s\S]*?-->/g, "");
+    assert.doesNotMatch(
+      withoutComments,
+      /\[[^\]]*\bplaceholder\b[^\]]*\]/i,
+      `${relativePage} contains a visible placeholder string`,
+    );
+  }
+});

@@ -163,5 +163,20 @@
     "title": "To Sell Is Human",
     "asset": "/images/reading/to-sell-is-human.webp",
     "source": "https://covers.openlibrary.org/b/isbn/9781594631900-L.jpg?default=false"
+  },
+  {
+    "title": "On the Road",
+    "asset": "/images/reading/on-the-road.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9780140283297"
+  },
+  {
+    "title": "Snow Crash",
+    "asset": "/images/reading/snow-crash.webp",
+    "source": "https://images.penguinrandomhouse.com/cover/9780553380958"
+  },
+  {
+    "title": "True Names",
+    "asset": "/images/reading/true-names.webp",
+    "source": "https://images.macmillan.com/folio-assets/macmillan_us_frontbookcovers_1000H/9780312862077.jpg"
   }
 ]
