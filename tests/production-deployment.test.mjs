@@ -5,6 +5,9 @@ import test from "node:test";
 
 const publicDirectory = new URL("../public/", import.meta.url);
 const draftDirectory = new URL("../drafts/", import.meta.url);
+const redirects = {
+  "toi-2215/index.html": "https://the-third-shadow.toi-2215.workers.dev/",
+};
 
 async function htmlFiles(directory, prefix = "") {
   const files = [];
@@ -27,7 +30,18 @@ test("published pages match visible Table of Contents and Side Quests entries", 
       linked.add(`${match[1]}/index.html`);
     }
   }
-  assert.deepEqual(await htmlFiles(publicDirectory), [...linked].sort());
+  assert.deepEqual(
+    await htmlFiles(publicDirectory),
+    [...linked, ...Object.keys(redirects)].sort(),
+  );
+});
+
+test("unlisted short links forward to their destination", async () => {
+  for (const [page, target] of Object.entries(redirects)) {
+    const html = await readFile(new URL(page, publicDirectory), "utf8");
+    assert.ok(html.includes(`content="0;url=${target}"`), `${page} must refresh to ${target}`);
+    assert.ok(html.includes(`<a href="${target}">`), `${page} needs a plain link to ${target}`);
+  }
 });
 
 test("the five unpublished pages are preserved outside the deployment folder", async () => {

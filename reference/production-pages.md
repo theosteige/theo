@@ -4,7 +4,8 @@ GitHub Pages publishes only the `public/` folder. Unreleased pages live in
 `drafts/`, outside that folder, so their content cannot be reached on the
 production site. Keep new unfinished pages in `drafts/` until release.
 `tests/production-deployment.test.mjs` verifies that the deployed page inventory
-matches the visible Table of Contents and Side Quests links, plus the homepage.
+matches the visible Table of Contents and Side Quests links, plus the homepage
+and the unlisted short links it names in `redirects`.
 
 ## Page inventory — October 6, 2026
 
@@ -23,6 +24,7 @@ matches the visible Table of Contents and Side Quests links, plus the homepage.
 | `/mental-math/` | Side Quests | Published |
 | `/card-memory/` | Side Quests | Published |
 | `/typing/` | Side Quests | Published |
+| `/toi-2215/` | Unlisted redirect to The Third Shadow | Published |
 | `/projects/` | Unlisted | Offline |
 | `/contrarian-takes/` | Unlisted | Offline |
 | `/blog/` | Unlisted | Offline |

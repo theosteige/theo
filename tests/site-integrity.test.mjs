@@ -19,6 +19,8 @@ const expectedPages = [
   "typing/index.html",
   "writing/index.html",
 ];
+// Short links that only forward elsewhere: no shared styles, not in the navigation.
+const redirectPages = ["toi-2215/index.html"];
 
 async function findFiles(directory, extension) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -61,7 +63,7 @@ test("the public route contract contains only published pages", async () => {
   const relativePages = pages
     .map((page) => path.relative(publicDirectory.pathname, page.pathname))
     .sort();
-  assert.deepEqual(relativePages, expectedPages);
+  assert.deepEqual(relativePages, [...expectedPages, ...redirectPages].sort());
 });
 
 test("every local page and asset reference resolves", async () => {
