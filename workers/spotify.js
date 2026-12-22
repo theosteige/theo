@@ -1,4 +1,4 @@
-const TOKEN_URL = "https://accounts.spotify.com/api/token";
+ const TOKEN_URL = "https://accounts.spotify.com/api/token";
 const PLAYBACK_URL =
   "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track%2Cepisode";
 const ACCESS_TOKEN_EXPIRY_BUFFER_MS = 30_000;
