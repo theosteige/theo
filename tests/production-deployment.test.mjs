@@ -55,6 +55,12 @@ test("the five unpublished pages are preserved outside the deployment folder", a
   assert.match(workflow, /uses: actions\/upload-pages-artifact@v3\s+with:\s+path: public/);
 });
 
+test("the site deploys only after the tests pass", async () => {
+  const workflow = await readFile(new URL("../.github/workflows/deploy.yml", import.meta.url), "utf8");
+  assert.match(workflow, /\n  verify:\n    uses: \.\/\.github\/workflows\/verify\.yml\n/);
+  assert.match(workflow, /\n  deploy:\n    needs: verify\n/);
+});
+
 test("public assets shared with draft pages remain available", async () => {
   for (const file of [
     "audio/mood/girlfriends-untitled-3.mp3",
