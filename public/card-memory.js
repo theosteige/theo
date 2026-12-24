@@ -36,10 +36,9 @@ function setPageState(state) {
 }
 
 function renderCard(card) {
-  cardElement.setAttribute(
-    "aria-label",
-    `${card.rank} of ${SUIT_NAMES[card.suit]}, ${card.dots} ${card.dots === 1 ? "dot" : "dots"}`,
-  );
+  const description = document.createElement("span");
+  description.className = "sr-only";
+  description.textContent = `${card.rank} of ${SUIT_NAMES[card.suit]}, ${card.dots} ${card.dots === 1 ? "dot" : "dots"}`;
   const face = document.createElement("img");
   face.className = "card-face";
   face.src = `${cardImagePath(card)}?v=${CARD_IMAGE_VERSION}`;
@@ -53,7 +52,7 @@ function renderCard(card) {
   dots.className = "card-dots";
   dots.setAttribute("aria-hidden", "true");
   dots.textContent = "•".repeat(card.dots);
-  cardElement.replaceChildren(face, dots);
+  cardElement.replaceChildren(description, face, dots);
 }
 
 function renderGame() {
@@ -107,6 +106,7 @@ function finishGame() {
   finalBest.textContent = knownBest ?? "–";
   saveStatus.textContent = "";
   setPageState("over");
+  document.querySelector("#finished h2").focus();
   if (game.score > 0) saveBest(game.score);
 }
 
@@ -127,10 +127,12 @@ document.querySelector("#game-options").addEventListener("submit", (event) => {
   game = drawCard(createGame());
   setPageState("playing");
   renderGame();
+  cardElement.focus({ preventScroll: true });
 });
 
 document.querySelector("#play-again").addEventListener("click", () => {
   setPageState("welcome");
+  document.querySelector("#game-heading").focus();
 });
 
 document

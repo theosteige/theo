@@ -191,6 +191,11 @@
 #game {
   display: none;
 }
+#game-heading:focus,
+#history-heading:focus,
+.final-score:focus {
+  outline: none;
+}
 .game-status {
   position: absolute;
   top: 20px;

@@ -15,6 +15,11 @@
   border-radius: 12px;
   background: #fff;
 }
+.playing-card:focus,
+#game-heading:focus,
+#finished h2:focus {
+  outline: none;
+}
 .playing-card .card-face {
   display: block;
   width: 100%;
