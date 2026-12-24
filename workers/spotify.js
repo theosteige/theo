@@ -3,6 +3,7 @@ const PLAYBACK_URL =
   "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track%2Cepisode";
 const ACCESS_TOKEN_EXPIRY_BUFFER_MS = 30_000;
 const PLAYBACK_CACHE_MS = 9_000;
+const DEFAULT_RETRY_AFTER_SECONDS = 30;
 
 class SpotifyRequestError extends Error {
   constructor(message, status = 502, retryAfter = null) {
@@ -130,64 +131,65 @@ export function createSpotifyClient({
   let accessToken = null;
   let accessTokenExpiresAt = 0;
   let activeRefreshToken = null;
-  let refreshInFlight = null;
+  let rateLimitedUntil = 0;
 
-  async function refreshAccessToken(env, force = false) {
+  function rateLimitError() {
+    return new SpotifyRequestError(
+      "Spotify is temporarily limiting playback updates.",
+      503,
+      String(Math.ceil((rateLimitedUntil - now()) / 1000)),
+    );
+  }
+
+  // Concurrent requests may each refresh. Sharing one pending promise between
+  // them would hang the isolate when the visitor that started it disconnects.
+  async function refreshAccessToken(env) {
     if (
-      !force &&
       accessToken &&
       now() < accessTokenExpiresAt - ACCESS_TOKEN_EXPIRY_BUFFER_MS
     ) {
       return accessToken;
     }
-    if (!force && refreshInFlight) return refreshInFlight;
 
-    refreshInFlight = (async () => {
-      const refreshToken = activeRefreshToken ?? env.SPOTIFY_REFRESH_TOKEN;
-      const credentials = btoa(
-        `${env.SPOTIFY_CLIENT_ID}:${env.SPOTIFY_CLIENT_SECRET}`,
+    const refreshToken = activeRefreshToken ?? env.SPOTIFY_REFRESH_TOKEN;
+    const credentials = btoa(
+      `${env.SPOTIFY_CLIENT_ID}:${env.SPOTIFY_CLIENT_SECRET}`,
+    );
+    const response = await fetchImpl(TOKEN_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${credentials}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: refreshToken,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new SpotifyRequestError(
+        "Spotify authorization needs attention.",
+        502,
       );
-      const response = await fetchImpl(TOKEN_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Basic ${credentials}`,
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          grant_type: "refresh_token",
-          refresh_token: refreshToken,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new SpotifyRequestError(
-          "Spotify authorization needs attention.",
-          502,
-        );
-      }
-
-      const token = await response.json();
-      if (!token.access_token || !Number.isFinite(token.expires_in)) {
-        throw new SpotifyRequestError(
-          "Spotify returned an invalid authorization response.",
-          502,
-        );
-      }
-
-      accessToken = token.access_token;
-      accessTokenExpiresAt = now() + token.expires_in * 1000;
-      if (token.refresh_token) activeRefreshToken = token.refresh_token;
-      return accessToken;
-    })();
-
-    try {
-      return await refreshInFlight;
-    } finally {
-      refreshInFlight = null;
     }
+
+    const token = await response.json();
+    if (!token.access_token || !Number.isFinite(token.expires_in)) {
+      throw new SpotifyRequestError(
+        "Spotify returned an invalid authorization response.",
+        502,
+      );
+    }
+
+    accessToken = token.access_token;
+    accessTokenExpiresAt = now() + token.expires_in * 1000;
+    if (token.refresh_token) activeRefreshToken = token.refresh_token;
+    return accessToken;
   }
 
   async function requestPlayback(env, retry = true) {
+    if (now() < rateLimitedUntil) throw rateLimitError();
     const token = await refreshAccessToken(env);
     const response = await fetchImpl(PLAYBACK_URL, {
       headers: {
@@ -199,16 +201,14 @@ export function createSpotifyClient({
     if (response.status === 204) return null;
     if (response.status === 401 && retry) {
       accessToken = null;
-      accessTokenExpiresAt = 0;
-      await refreshAccessToken(env, true);
       return requestPlayback(env, false);
     }
     if (response.status === 429) {
-      throw new SpotifyRequestError(
-        "Spotify is temporarily limiting playback updates.",
-        503,
-        response.headers.get("Retry-After"),
-      );
+      const seconds =
+        Number(response.headers.get("Retry-After")) ||
+        DEFAULT_RETRY_AFTER_SECONDS;
+      rateLimitedUntil = now() + seconds * 1000;
+      throw rateLimitError();
     }
     if (!response.ok) {
       throw new SpotifyRequestError(
@@ -229,28 +229,17 @@ export function createHandler(options = {}) {
   const spotify = createSpotifyClient({ ...options, now });
   let cachedPlayback = null;
   let cacheExpiresAt = 0;
-  let playbackInFlight = null;
 
   async function currentPlayback(env) {
     if (cachedPlayback && now() < cacheExpiresAt) return cachedPlayback;
-    if (playbackInFlight) return playbackInFlight;
 
-    playbackInFlight = (async () => {
-      const playback = await spotify.requestPlayback(env);
-      const fetchedAt = nowDate().toISOString();
-      const body = playback
-        ? normalizePlayback(playback, fetchedAt)
-        : { status: "idle", fetchedAt };
-      cachedPlayback = body;
-      cacheExpiresAt = now() + PLAYBACK_CACHE_MS;
-      return body;
-    })();
-
-    try {
-      return await playbackInFlight;
-    } finally {
-      playbackInFlight = null;
-    }
+    const playback = await spotify.requestPlayback(env);
+    const fetchedAt = nowDate().toISOString();
+    cachedPlayback = playback
+      ? normalizePlayback(playback, fetchedAt)
+      : { status: "idle", fetchedAt };
+    cacheExpiresAt = now() + PLAYBACK_CACHE_MS;
+    return cachedPlayback;
   }
 
   return async (request, env) => {
