@@ -39,7 +39,7 @@
     <meta property="og:title" content="Mental Math | Theo Steiger" />
     <title>Mental Math | Theo Steiger</title>
     <link rel="stylesheet" href="/style.css?v=20261209" />
-    <link rel="stylesheet" href="/mental-math.css?v=20261209" />
+    <link rel="stylesheet" href="/mental-math.css?v=20261224" />
   </head>
   <body class="viewport-layout">
     <header>
@@ -66,7 +66,7 @@
     <main>
       <div class="mental-math-page" data-state="settings" data-score-api>
         <section id="welcome" aria-labelledby="game-heading">
-          <h1 id="game-heading">Arithmetic Game</h1>
+          <h1 id="game-heading" tabindex="-1">Arithmetic Game</h1>
           <p>
             The Arithmetic Game is a fast-paced speed drill where you are given
             two minutes to solve as many arithmetic problems as you can.
@@ -209,7 +209,7 @@
           </p>
         </div>
         <section id="history" aria-labelledby="history-heading">
-          <h1 id="history-heading">Game History</h1>
+          <h1 id="history-heading" tabindex="-1">Game History</h1>
           <section class="activity-section" aria-labelledby="activity-summary">
             <h2 id="activity-summary">Loading activity…</h2>
             <div class="activity-scroll">
@@ -247,13 +247,13 @@
         <section id="game" aria-label="Arithmetic game in progress">
           <span class="game-status left"
             ><span id="time-label">Seconds left:</span
-            ><output id="time-left">120</output></span
+            ><output id="time-left" aria-live="off">120</output></span
           ><span class="game-status right"
-            >Score: <output id="current-score">0</output></span
+            >Score: <output id="current-score" aria-live="off">0</output></span
           >
           <div class="banner">
             <form id="answer-form" autocomplete="off">
-              <span id="equation">Ready?</span
+              <span id="equation" aria-live="polite">Ready?</span
               ><label class="sr-only" for="answer">Answer</label
               ><input
                 id="answer"
@@ -261,10 +261,11 @@
                 inputmode="numeric"
                 pattern="-?[0-9]*"
                 maxlength="8"
+                aria-describedby="equation"
               />
             </form>
             <div id="finished-game">
-              <p class="final-score">Score: <span id="final-score">0</span></p>
+              <p class="final-score" tabindex="-1">Score: <span id="final-score">0</span></p>
               <p id="save-status" aria-live="polite"></p>
               <p>
                 <a href="#again" id="try-again">Try again</a> or
