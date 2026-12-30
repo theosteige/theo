@@ -222,6 +222,84 @@ test("exposes Spotify retry timing to approved browser origins", async () => {
   );
 });
 
+test("answers later visitors when an earlier one disconnects mid-request", async () => {
+  for (const cancelledRequest of ["/api/token", "/currently-playing"]) {
+    let cancelled = false;
+    const fetchImpl = (url) => {
+      if (!cancelled && url.includes(cancelledRequest)) {
+        cancelled = true;
+        // Workers drops the I/O of a disconnected request, so it never settles.
+        return new Promise(() => {});
+      }
+      return Promise.resolve(
+        url.includes("/api/token")
+          ? Response.json({ access_token: "access-token", expires_in: 3600 })
+          : new Response(null, { status: 204 }),
+      );
+    };
+    const handler = worker.createHandler({ fetchImpl, now: () => 1_000 });
+    const visit = () =>
+      handler(new Request("https://worker.example/currently-playing"), env);
+
+    visit();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    const status = await Promise.race([
+      visit().then((response) => response.status),
+      new Promise((resolve) => setTimeout(resolve, 200, "no answer")),
+    ]);
+    assert.equal(status, 200, `disconnected during ${cancelledRequest}`);
+  }
+});
+
+test("refreshes a rejected access token once", async () => {
+  const tokens = [];
+  const fetchImpl = async (url, { headers }) => {
+    if (url.includes("/api/token")) {
+      tokens.push(`token-${tokens.length + 1}`);
+      return Response.json({ access_token: tokens.at(-1), expires_in: 3600 });
+    }
+    return new Response(null, {
+      status: headers.Authorization === "Bearer token-2" ? 204 : 401,
+    });
+  };
+  const handler = worker.createHandler({ fetchImpl, now: () => 1_000 });
+  const response = await handler(
+    new Request("https://worker.example/currently-playing"),
+    env,
+  );
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(tokens, ["token-1", "token-2"]);
+});
+
+test("stops asking Spotify until its rate limit ends", async () => {
+  let clock = 1_000;
+  let playbackRequests = 0;
+  const fetchImpl = async (url) => {
+    if (url.includes("/api/token")) {
+      return Response.json({ access_token: "access-token", expires_in: 3600 });
+    }
+    playbackRequests += 1;
+    return playbackRequests === 1
+      ? new Response(null, { status: 429, headers: { "Retry-After": "17" } })
+      : new Response(null, { status: 204 });
+  };
+  const handler = worker.createHandler({ fetchImpl, now: () => clock });
+  const visit = () =>
+    handler(new Request("https://worker.example/currently-playing"), env);
+
+  assert.equal((await visit()).status, 503);
+  clock += 10_000;
+  const limited = await visit();
+  assert.equal(limited.status, 503);
+  assert.equal(limited.headers.get("Retry-After"), "7");
+  assert.equal(playbackRequests, 1);
+
+  clock += 7_000;
+  assert.equal((await visit()).status, 200);
+  assert.equal(playbackRequests, 2);
+});
+
 test("rejects unapproved browser origins before contacting Spotify", async () => {
   let called = false;
   const handler = worker.createHandler({
