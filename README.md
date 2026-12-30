@@ -44,6 +44,7 @@ Browser regression tests (require the local preview server on port 4321, Playwri
 ```bash
 node tests/typing-caret.browser.mjs
 node tests/typing-flow.browser.mjs
+node tests/games.browser.mjs
 ```
 
 Live production route & draft-offline audit:

@@ -1,3 +1,4 @@
+import { createProblem } from "/mental-math-problems.js";
 import {
   GAME_END_REASONS,
   saveTargetForGameEnd,
@@ -42,6 +43,12 @@ import {
   const scoreHistory = document.querySelector("#score-history");
   const activityScroll = document.querySelector(".activity-scroll");
 
+  const stateHeadings = {
+    settings: document.querySelector("#game-heading"),
+    history: document.querySelector("#history-heading"),
+    finished: document.querySelector(".final-score"),
+  };
+
   const pacificDate = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Los_Angeles",
     year: "numeric",
@@ -72,84 +79,6 @@ import {
   let practiceLoadState = 0;
   let attempts = [];
   let problemStartedAt = 0;
-
-  function randomInteger(minimum, maximum, random) {
-    return Math.floor(random() * (maximum - minimum + 1)) + minimum;
-  }
-
-  function createProblem(
-    random = Math.random,
-    problemSettings = DEFAULT_SETTINGS,
-  ) {
-    const operation =
-      problemSettings.operations[
-        randomInteger(0, problemSettings.operations.length - 1, random)
-      ];
-
-    if (operation === "addition") {
-      const left = randomInteger(
-        problemSettings.additionLeft.min,
-        problemSettings.additionLeft.max,
-        random,
-      );
-      const right = randomInteger(
-        problemSettings.additionRight.min,
-        problemSettings.additionRight.max,
-        random,
-      );
-      return { left, operator: "+", right, answer: left + right };
-    }
-
-    if (operation === "subtraction") {
-      const difference = randomInteger(
-        problemSettings.additionLeft.min,
-        problemSettings.additionLeft.max,
-        random,
-      );
-      const subtrahend = randomInteger(
-        problemSettings.additionRight.min,
-        problemSettings.additionRight.max,
-        random,
-      );
-      return {
-        left: difference + subtrahend,
-        operator: "−",
-        right: difference,
-        answer: subtrahend,
-      };
-    }
-
-    if (operation === "multiplication") {
-      const left = randomInteger(
-        problemSettings.multiplicationLeft.min,
-        problemSettings.multiplicationLeft.max,
-        random,
-      );
-      const right = randomInteger(
-        problemSettings.multiplicationRight.min,
-        problemSettings.multiplicationRight.max,
-        random,
-      );
-      return { left, operator: "×", right, answer: left * right };
-    }
-
-    const divisor = randomInteger(
-      problemSettings.multiplicationLeft.min,
-      problemSettings.multiplicationLeft.max,
-      random,
-    );
-    const quotient = randomInteger(
-      problemSettings.multiplicationRight.min,
-      problemSettings.multiplicationRight.max,
-      random,
-    );
-    return {
-      left: divisor * quotient,
-      operator: "÷",
-      right: divisor,
-      answer: quotient,
-    };
-  }
 
   function isCorrectAnswer(problem, value) {
     const answer = value.trim();
@@ -454,6 +383,7 @@ import {
 
   function setPageState(state) {
     page.dataset.state = state;
+    stateHeadings[state]?.focus();
   }
 
   function showNextProblem() {
@@ -503,6 +433,7 @@ import {
 
     if (!saveTarget) {
       practiceStartedAt = undefined;
+      setPageState("settings");
       return;
     }
 
