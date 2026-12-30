@@ -32,14 +32,13 @@ To preview a page from `drafts/` locally, temporarily copy its folder into `publ
 Requires Node 22.13+ (for built-in `node:sqlite`).
 
 ```bash
-# Run all unit, worker, SQLite migration, and site-integrity tests
+# Run all syntax, unit, worker, SQLite migration, and site-integrity tests
 node --test tests/*.test.mjs
-
-# Syntax-check client, worker, and script files
-for f in public/*.js workers/*.js scripts/*.mjs; do node --check "$f"; done
 ```
 
-Browser regression tests (require the local preview server on port 4321, Playwright, and Chrome):
+[`verify.yml`](.github/workflows/verify.yml) runs these and the browser tests on every pull request and before every deploy.
+
+Browser regression tests (require the local preview server on port 4321, Playwright, and Chrome; `PLAYWRIGHT_MODULE` can point to a Playwright installed elsewhere):
 
 ```bash
 node tests/typing-caret.browser.mjs
@@ -54,7 +53,7 @@ node scripts/audit-production.mjs report.json
 
 ## Deployment
 
-Static site deployment runs automatically on push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow runs `node --test tests/*.test.mjs`, syntax-checks JS, verifies all four live scores API routes, injects `SCORE_API_URL` and `SPOTIFY_API_URL` into the relevant HTML pages, and publishes `public/` to GitHub Pages.
+Static site deployment runs automatically on push to `main` via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). The workflow first runs all tests and stops if one fails, then verifies all four live scores API routes, injects `SCORE_API_URL` and `SPOTIFY_API_URL` into the relevant HTML pages, and publishes `public/` to GitHub Pages.
 
 When schema or Worker changes are included, deploy in order:
 
