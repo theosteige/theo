@@ -1,5 +1,10 @@
 const grid = document.querySelector(".book-grid");
-const statusOrder = { "in-progress": 0, paused: 1, finished: 2, unfinished: 3 };
+const statusOrder = {
+  "in-progress": 0,
+  paused: 1,
+  finished: 2,
+  "not-started": 3,
+};
 const books = [...grid.querySelectorAll(".book")];
 
 books.sort((a, b) => {

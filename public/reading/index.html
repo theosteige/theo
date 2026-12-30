@@ -74,13 +74,13 @@
           />
           <figcaption>
             <!-- Replace this placeholder with your bookshelf introduction. -->
-            <p>Currently reading The Art of Doing Science and Engineering by Richard W. Hamming and On the Road by Jack Kerouac. Last updated 12/09</p>
+            <p>Currently reading The Art of Doing Science and Engineering by Richard W. Hamming and The World According to Garp by John Irving. Last updated 12/29</p>
           </figcaption>
         </figure>
       </div>
-      <!-- Current reads first, then paused, then finished books newest first, then unfinished.
+      <!-- Current reads first, then paused, then finished books newest first, then not started.
            When finishing a book, move it to the start of the finished group.
-           Completion history before Chip War is unknown; preserve that existing order. -->
+           Completion history before Chip War is unknown; keep those books alphabetical. -->
       <ul class="book-grid" aria-label="Books, in progress first">
         <li class="book" data-status="in-progress">
           <button
@@ -114,26 +114,26 @@
           <button
             class="book-card"
             type="button"
-            aria-label="On the Road by Jack Kerouac. In progress."
+            aria-label="The World According to Garp by John Irving. In progress."
             aria-expanded="false"
-            aria-controls="on-the-road-details"
-            aria-describedby="on-the-road-thoughts"
+            aria-controls="the-world-according-to-garp-details"
+            aria-describedby="the-world-according-to-garp-thoughts"
           >
             <img
               class="book-cover"
-              src="/images/reading/on-the-road.webp"
+              src="/images/reading/the-world-according-to-garp.webp"
               alt=""
-              width="300"
-              height="450"
+              width="304"
+              height="500"
               loading="lazy"
               decoding="async"
             />
-            <span class="book-overlay" id="on-the-road-details">
-              <span class="book-title">On the Road</span>
-              <span class="book-author">Jack Kerouac</span>
+            <span class="book-overlay" id="the-world-according-to-garp-details">
+              <span class="book-title">The World According to Garp</span>
+              <span class="book-author">John Irving</span>
               <span class="book-overlay-status">In progress</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
-              <span class="book-thoughts" id="on-the-road-thoughts">Thoughts coming soon.</span>
+              <span class="book-thoughts" id="the-world-according-to-garp-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
           <p class="book-status">In progress</p>
@@ -165,6 +165,62 @@
             </span>
           </button>
           <p class="book-status">Paused</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="On the Road by Jack Kerouac. Finished."
+            aria-expanded="false"
+            aria-controls="on-the-road-details"
+            aria-describedby="on-the-road-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/on-the-road.webp"
+              alt=""
+              width="300"
+              height="450"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="on-the-road-details">
+              <span class="book-title">On the Road</span>
+              <span class="book-author">Jack Kerouac</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="on-the-road-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="If Anyone Builds It, Everyone Dies by Eliezer Yudkowsky &amp; Nate Soares. Finished."
+            aria-expanded="false"
+            aria-controls="if-anyone-builds-it-everyone-dies-details"
+            aria-describedby="if-anyone-builds-it-everyone-dies-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/if-anyone-builds-it-everyone-dies.webp"
+              alt=""
+              width="323"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="if-anyone-builds-it-everyone-dies-details">
+              <span class="book-title">If Anyone Builds It, Everyone Dies</span>
+              <span class="book-author">Eliezer Yudkowsky &amp; Nate Soares</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="if-anyone-builds-it-everyone-dies-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
         </li>
         <li class="book" data-status="finished">
           <button
@@ -338,6 +394,62 @@
           <button
             class="book-card"
             type="button"
+            aria-label="A Farewell to Arms by Ernest Hemingway. Finished."
+            aria-expanded="false"
+            aria-controls="a-farewell-to-arms-details"
+            aria-describedby="a-farewell-to-arms-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/a-farewell-to-arms.webp"
+              alt=""
+              width="328"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="a-farewell-to-arms-details">
+              <span class="book-title">A Farewell to Arms</span>
+              <span class="book-author">Ernest Hemingway</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="a-farewell-to-arms-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Atomic Habits by James Clear. Finished."
+            aria-expanded="false"
+            aria-controls="atomic-habits-details"
+            aria-describedby="atomic-habits-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/atomic-habits.webp"
+              alt=""
+              width="331"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="atomic-habits-details">
+              <span class="book-title">Atomic Habits</span>
+              <span class="book-author">James Clear</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="atomic-habits-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
             aria-label="Build a Large Language Model (From Scratch) by Sebastian Raschka. Finished."
             aria-expanded="false"
             aria-controls="build-a-large-language-model-details"
@@ -394,6 +506,34 @@
           <button
             class="book-card"
             type="button"
+            aria-label="Complexity: A Very Short Introduction by John H. Holland. Finished."
+            aria-expanded="false"
+            aria-controls="complexity-details"
+            aria-describedby="complexity-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/complexity.webp"
+              alt=""
+              width="315"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="complexity-details">
+              <span class="book-title">Complexity: A Very Short Introduction</span>
+              <span class="book-author">John H. Holland</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="complexity-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
             aria-label="Deep Work by Cal Newport. Finished."
             aria-expanded="false"
             aria-controls="deep-work-details"
@@ -414,6 +554,34 @@
               <span class="book-overlay-status">Finished</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="deep-work-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Fear and Loathing in Las Vegas by Hunter S. Thompson. Finished."
+            aria-expanded="false"
+            aria-controls="fear-and-loathing-in-las-vegas-details"
+            aria-describedby="fear-and-loathing-in-las-vegas-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/fear-and-loathing-in-las-vegas.webp"
+              alt=""
+              width="324"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="fear-and-loathing-in-las-vegas-details">
+              <span class="book-title">Fear and Loathing in Las Vegas</span>
+              <span class="book-author">Hunter S. Thompson</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="fear-and-loathing-in-las-vegas-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
           <p class="book-status">Finished</p>
@@ -478,6 +646,34 @@
           <button
             class="book-card"
             type="button"
+            aria-label="No Bad Parts by Richard C. Schwartz. Finished."
+            aria-expanded="false"
+            aria-controls="no-bad-parts-details"
+            aria-describedby="no-bad-parts-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/no-bad-parts.webp"
+              alt=""
+              width="333"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="no-bad-parts-details">
+              <span class="book-title">No Bad Parts</span>
+              <span class="book-author">Richard C. Schwartz</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="no-bad-parts-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
             aria-label="Poker Math That Matters by Owen Gaines. Finished."
             aria-expanded="false"
             aria-controls="poker-math-that-matters-details"
@@ -498,6 +694,34 @@
               <span class="book-overlay-status">Finished</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="poker-math-that-matters-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Shoe Dog by Phil Knight. Finished."
+            aria-expanded="false"
+            aria-controls="shoe-dog-details"
+            aria-describedby="shoe-dog-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/shoe-dog.webp"
+              alt=""
+              width="331"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="shoe-dog-details">
+              <span class="book-title">Shoe Dog</span>
+              <span class="book-author">Phil Knight</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="shoe-dog-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
           <p class="book-status">Finished</p>
@@ -618,6 +842,62 @@
           <button
             class="book-card"
             type="button"
+            aria-label="The Snowball: Warren Buffett and the Business of Life by Alice Schroeder. Finished."
+            aria-expanded="false"
+            aria-controls="the-snowball-details"
+            aria-describedby="the-snowball-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/the-snowball.webp"
+              alt=""
+              width="330"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="the-snowball-details">
+              <span class="book-title">The Snowball: Warren Buffett and the Business of Life</span>
+              <span class="book-author">Alice Schroeder</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="the-snowball-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="The Sun Also Rises by Ernest Hemingway. Finished."
+            aria-expanded="false"
+            aria-controls="the-sun-also-rises-details"
+            aria-describedby="the-sun-also-rises-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/the-sun-also-rises.webp"
+              alt=""
+              width="328"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="the-sun-also-rises-details">
+              <span class="book-title">The Sun Also Rises</span>
+              <span class="book-author">Ernest Hemingway</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="the-sun-also-rises-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
             aria-label="The Wisdom of Crowds by James Surowiecki. Finished."
             aria-expanded="false"
             aria-controls="the-wisdom-of-crowds-details"
@@ -638,6 +918,34 @@
               <span class="book-overlay-status">Finished</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="the-wisdom-of-crowds-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Finished</p>
+        </li>
+        <li class="book" data-status="finished">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="There There by Tommy Orange. Finished."
+            aria-expanded="false"
+            aria-controls="there-there-details"
+            aria-describedby="there-there-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/there-there.webp"
+              alt=""
+              width="328"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="there-there-details">
+              <span class="book-title">There There</span>
+              <span class="book-author">Tommy Orange</span>
+              <span class="book-overlay-status">Finished</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="there-there-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
           <p class="book-status">Finished</p>
@@ -698,11 +1006,11 @@
           </button>
           <p class="book-status">Finished</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="$100M Money Models by Alex Hormozi. Unfinished."
+            aria-label="$100M Money Models by Alex Hormozi. Not started."
             aria-expanded="false"
             aria-controls="100m-money-models-details"
             aria-describedby="100m-money-models-thoughts"
@@ -719,18 +1027,102 @@
             <span class="book-overlay" id="100m-money-models-details">
               <span class="book-title">$100M Money Models</span>
               <span class="book-author">Alex Hormozi</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="100m-money-models-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Against the Gods: The Remarkable Story of Risk by Peter L. Bernstein. Unfinished."
+            aria-label="1984 by George Orwell. Not started."
+            aria-expanded="false"
+            aria-controls="1984-details"
+            aria-describedby="1984-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/1984.webp"
+              alt=""
+              width="279"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="1984-details">
+              <span class="book-title">1984</span>
+              <span class="book-author">George Orwell</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="1984-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="A Canticle for Leibowitz by Walter M. Miller Jr. Not started."
+            aria-expanded="false"
+            aria-controls="a-canticle-for-leibowitz-details"
+            aria-describedby="a-canticle-for-leibowitz-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/a-canticle-for-leibowitz.webp"
+              alt=""
+              width="328"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="a-canticle-for-leibowitz-details">
+              <span class="book-title">A Canticle for Leibowitz</span>
+              <span class="book-author">Walter M. Miller Jr.</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="a-canticle-for-leibowitz-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="A People’s History of the United States by Howard Zinn. Not started."
+            aria-expanded="false"
+            aria-controls="a-peoples-history-of-the-united-states-details"
+            aria-describedby="a-peoples-history-of-the-united-states-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/a-peoples-history-of-the-united-states.webp"
+              alt=""
+              width="332"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="a-peoples-history-of-the-united-states-details">
+              <span class="book-title">A People’s History of the United States</span>
+              <span class="book-author">Howard Zinn</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="a-peoples-history-of-the-united-states-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Against the Gods: The Remarkable Story of Risk by Peter L. Bernstein. Not started."
             aria-expanded="false"
             aria-controls="against-the-gods-details"
             aria-describedby="against-the-gods-thoughts"
@@ -747,18 +1139,102 @@
             <span class="book-overlay" id="against-the-gods-details">
               <span class="book-title">Against the Gods: The Remarkable Story of Risk</span>
               <span class="book-author">Peter L. Bernstein</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="against-the-gods-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Doing Good Better by William MacAskill. Unfinished."
+            aria-label="American Politics: A Very Short Introduction by Richard M. Valelly. Not started."
+            aria-expanded="false"
+            aria-controls="american-politics-details"
+            aria-describedby="american-politics-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/american-politics.webp"
+              alt=""
+              width="319"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="american-politics-details">
+              <span class="book-title">American Politics: A Very Short Introduction</span>
+              <span class="book-author">Richard M. Valelly</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="american-politics-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Beyond Good and Evil by Friedrich Nietzsche. Not started."
+            aria-expanded="false"
+            aria-controls="beyond-good-and-evil-details"
+            aria-describedby="beyond-good-and-evil-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/beyond-good-and-evil.webp"
+              alt=""
+              width="324"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="beyond-good-and-evil-details">
+              <span class="book-title">Beyond Good and Evil</span>
+              <span class="book-author">Friedrich Nietzsche</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="beyond-good-and-evil-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Capitalist Realism by Mark Fisher. Not started."
+            aria-expanded="false"
+            aria-controls="capitalist-realism-details"
+            aria-describedby="capitalist-realism-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/capitalist-realism.webp"
+              alt=""
+              width="324"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="capitalist-realism-details">
+              <span class="book-title">Capitalist Realism</span>
+              <span class="book-author">Mark Fisher</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="capitalist-realism-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Doing Good Better by William MacAskill. Not started."
             aria-expanded="false"
             aria-controls="doing-good-better-details"
             aria-describedby="doing-good-better-thoughts"
@@ -775,18 +1251,18 @@
             <span class="book-overlay" id="doing-good-better-details">
               <span class="book-title">Doing Good Better</span>
               <span class="book-author">William MacAskill</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="doing-good-better-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Edison by Edmund Morris. Unfinished."
+            aria-label="Edison by Edmund Morris. Not started."
             aria-expanded="false"
             aria-controls="edison-details"
             aria-describedby="edison-thoughts"
@@ -803,18 +1279,46 @@
             <span class="book-overlay" id="edison-details">
               <span class="book-title">Edison</span>
               <span class="book-author">Edmund Morris</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="edison-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Essentialism: The Disciplined Pursuit of Less by Greg McKeown. Unfinished."
+            aria-label="Elon Musk by Walter Isaacson. Not started."
+            aria-expanded="false"
+            aria-controls="elon-musk-details"
+            aria-describedby="elon-musk-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/elon-musk.webp"
+              alt=""
+              width="327"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="elon-musk-details">
+              <span class="book-title">Elon Musk</span>
+              <span class="book-author">Walter Isaacson</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="elon-musk-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Essentialism: The Disciplined Pursuit of Less by Greg McKeown. Not started."
             aria-expanded="false"
             aria-controls="essentialism-details"
             aria-describedby="essentialism-thoughts"
@@ -831,18 +1335,46 @@
             <span class="book-overlay" id="essentialism-details">
               <span class="book-title">Essentialism: The Disciplined Pursuit of Less</span>
               <span class="book-author">Greg McKeown</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="essentialism-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Freedom’s Forge by Arthur Herman. Unfinished."
+            aria-label="Exploring the World of Lucid Dreaming by Stephen LaBerge &amp; Howard Rheingold. Not started."
+            aria-expanded="false"
+            aria-controls="exploring-the-world-of-lucid-dreaming-details"
+            aria-describedby="exploring-the-world-of-lucid-dreaming-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/exploring-the-world-of-lucid-dreaming.webp"
+              alt=""
+              width="301"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="exploring-the-world-of-lucid-dreaming-details">
+              <span class="book-title">Exploring the World of Lucid Dreaming</span>
+              <span class="book-author">Stephen LaBerge &amp; Howard Rheingold</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="exploring-the-world-of-lucid-dreaming-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Freedom’s Forge by Arthur Herman. Not started."
             aria-expanded="false"
             aria-controls="freedoms-forge-details"
             aria-describedby="freedoms-forge-thoughts"
@@ -859,18 +1391,46 @@
             <span class="book-overlay" id="freedoms-forge-details">
               <span class="book-title">Freedom’s Forge</span>
               <span class="book-author">Arthur Herman</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="freedoms-forge-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="If You Were God by Aryeh Kaplan. Unfinished."
+            aria-label="How to Change Your Mind by Michael Pollan. Not started."
+            aria-expanded="false"
+            aria-controls="how-to-change-your-mind-details"
+            aria-describedby="how-to-change-your-mind-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/how-to-change-your-mind.webp"
+              alt=""
+              width="329"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="how-to-change-your-mind-details">
+              <span class="book-title">How to Change Your Mind</span>
+              <span class="book-author">Michael Pollan</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="how-to-change-your-mind-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="If You Were God by Aryeh Kaplan. Not started."
             aria-expanded="false"
             aria-controls="if-you-were-god-details"
             aria-describedby="if-you-were-god-thoughts"
@@ -887,18 +1447,18 @@
             <span class="book-overlay" id="if-you-were-god-details">
               <span class="book-title">If You Were God</span>
               <span class="book-author">Aryeh Kaplan</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="if-you-were-god-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Impro by Keith Johnstone. Unfinished."
+            aria-label="Impro by Keith Johnstone. Not started."
             aria-expanded="false"
             aria-controls="impro-details"
             aria-describedby="impro-thoughts"
@@ -915,18 +1475,18 @@
             <span class="book-overlay" id="impro-details">
               <span class="book-title">Impro</span>
               <span class="book-author">Keith Johnstone</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="impro-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Introducing Logic: A Graphic Guide by Dan Cryan, Sharron Shatil &amp; Bill Mayblin. Unfinished."
+            aria-label="Introducing Logic: A Graphic Guide by Dan Cryan, Sharron Shatil &amp; Bill Mayblin. Not started."
             aria-expanded="false"
             aria-controls="introducing-logic-details"
             aria-describedby="introducing-logic-thoughts"
@@ -943,18 +1503,18 @@
             <span class="book-overlay" id="introducing-logic-details">
               <span class="book-title">Introducing Logic: A Graphic Guide</span>
               <span class="book-author">Dan Cryan, Sharron Shatil &amp; Bill Mayblin</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="introducing-logic-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Made in America by Sam Walton with John Huey. Unfinished."
+            aria-label="Made in America by Sam Walton with John Huey. Not started."
             aria-expanded="false"
             aria-controls="made-in-america-details"
             aria-describedby="made-in-america-thoughts"
@@ -971,18 +1531,102 @@
             <span class="book-overlay" id="made-in-america-details">
               <span class="book-title">Made in America</span>
               <span class="book-author">Sam Walton with John Huey</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="made-in-america-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Slow Productivity by Cal Newport. Unfinished."
+            aria-label="Man and His Symbols by Carl G. Jung. Not started."
+            aria-expanded="false"
+            aria-controls="man-and-his-symbols-details"
+            aria-describedby="man-and-his-symbols-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/man-and-his-symbols.webp"
+              alt=""
+              width="305"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="man-and-his-symbols-details">
+              <span class="book-title">Man and His Symbols</span>
+              <span class="book-author">Carl G. Jung</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="man-and-his-symbols-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Meditations by Marcus Aurelius. Not started."
+            aria-expanded="false"
+            aria-controls="meditations-details"
+            aria-describedby="meditations-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/meditations.webp"
+              alt=""
+              width="325"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="meditations-details">
+              <span class="book-title">Meditations</span>
+              <span class="book-author">Marcus Aurelius</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="meditations-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Sapiens: A Brief History of Humankind by Yuval Noah Harari. Not started."
+            aria-expanded="false"
+            aria-controls="sapiens-details"
+            aria-describedby="sapiens-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/sapiens.webp"
+              alt=""
+              width="333"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="sapiens-details">
+              <span class="book-title">Sapiens: A Brief History of Humankind</span>
+              <span class="book-author">Yuval Noah Harari</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="sapiens-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Slow Productivity by Cal Newport. Not started."
             aria-expanded="false"
             aria-controls="slow-productivity-details"
             aria-describedby="slow-productivity-thoughts"
@@ -999,18 +1643,18 @@
             <span class="book-overlay" id="slow-productivity-details">
               <span class="book-title">Slow Productivity</span>
               <span class="book-author">Cal Newport</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="slow-productivity-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="So Good They Can’t Ignore You by Cal Newport. Unfinished."
+            aria-label="So Good They Can’t Ignore You by Cal Newport. Not started."
             aria-expanded="false"
             aria-controls="so-good-they-cant-ignore-you-details"
             aria-describedby="so-good-they-cant-ignore-you-thoughts"
@@ -1027,18 +1671,130 @@
             <span class="book-overlay" id="so-good-they-cant-ignore-you-details">
               <span class="book-title">So Good They Can’t Ignore You</span>
               <span class="book-author">Cal Newport</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="so-good-they-cant-ignore-you-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="Titan: The Life of John D. Rockefeller, Sr. by Ron Chernow. Unfinished."
+            aria-label="The Rational Optimist by Matt Ridley. Not started."
+            aria-expanded="false"
+            aria-controls="the-rational-optimist-details"
+            aria-describedby="the-rational-optimist-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/the-rational-optimist.webp"
+              alt=""
+              width="329"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="the-rational-optimist-details">
+              <span class="book-title">The Rational Optimist</span>
+              <span class="book-author">Matt Ridley</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="the-rational-optimist-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="The Way of Kings by Brandon Sanderson. Not started."
+            aria-expanded="false"
+            aria-controls="the-way-of-kings-details"
+            aria-describedby="the-way-of-kings-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/the-way-of-kings.webp"
+              alt=""
+              width="332"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="the-way-of-kings-details">
+              <span class="book-title">The Way of Kings</span>
+              <span class="book-author">Brandon Sanderson</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="the-way-of-kings-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="The Wisdom of Crowds by Joe Abercrombie. Not started."
+            aria-expanded="false"
+            aria-controls="the-wisdom-of-crowds-abercrombie-details"
+            aria-describedby="the-wisdom-of-crowds-abercrombie-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/the-wisdom-of-crowds-abercrombie.webp"
+              alt=""
+              width="323"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="the-wisdom-of-crowds-abercrombie-details">
+              <span class="book-title">The Wisdom of Crowds</span>
+              <span class="book-author">Joe Abercrombie</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="the-wisdom-of-crowds-abercrombie-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Things Hidden Since the Foundation of the World by René Girard. Not started."
+            aria-expanded="false"
+            aria-controls="things-hidden-since-the-foundation-of-the-world-details"
+            aria-describedby="things-hidden-since-the-foundation-of-the-world-thoughts"
+          >
+            <img
+              class="book-cover"
+              src="/images/reading/things-hidden-since-the-foundation-of-the-world.webp"
+              alt=""
+              width="333"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="book-overlay" id="things-hidden-since-the-foundation-of-the-world-details">
+              <span class="book-title">Things Hidden Since the Foundation of the World</span>
+              <span class="book-author">René Girard</span>
+              <span class="book-overlay-status">Not started</span>
+              <!-- Replace this book's placeholder with your quick thoughts. -->
+              <span class="book-thoughts" id="things-hidden-since-the-foundation-of-the-world-thoughts">Thoughts coming soon.</span>
+            </span>
+          </button>
+          <p class="book-status">Not started</p>
+        </li>
+        <li class="book" data-status="not-started">
+          <button
+            class="book-card"
+            type="button"
+            aria-label="Titan: The Life of John D. Rockefeller, Sr. by Ron Chernow. Not started."
             aria-expanded="false"
             aria-controls="titan-details"
             aria-describedby="titan-thoughts"
@@ -1055,18 +1811,18 @@
             <span class="book-overlay" id="titan-details">
               <span class="book-title">Titan: The Life of John D. Rockefeller, Sr.</span>
               <span class="book-author">Ron Chernow</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="titan-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
-        <li class="book" data-status="unfinished">
+        <li class="book" data-status="not-started">
           <button
             class="book-card"
             type="button"
-            aria-label="To Sell Is Human by Daniel H. Pink. Unfinished."
+            aria-label="To Sell Is Human by Daniel H. Pink. Not started."
             aria-expanded="false"
             aria-controls="to-sell-is-human-details"
             aria-describedby="to-sell-is-human-thoughts"
@@ -1083,16 +1839,16 @@
             <span class="book-overlay" id="to-sell-is-human-details">
               <span class="book-title">To Sell Is Human</span>
               <span class="book-author">Daniel H. Pink</span>
-              <span class="book-overlay-status">Unfinished</span>
+              <span class="book-overlay-status">Not started</span>
               <!-- Replace this book's placeholder with your quick thoughts. -->
               <span class="book-thoughts" id="to-sell-is-human-thoughts">Thoughts coming soon.</span>
             </span>
           </button>
-          <p class="book-status">Unfinished</p>
+          <p class="book-status">Not started</p>
         </li>
       </ul>
     </main>
     <script src="/site.js"></script>
-    <script src="/reading.js?v=20261209" type="module"></script>
+    <script src="/reading.js?v=20261229" type="module"></script>
   </body>
 </html>
